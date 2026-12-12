@@ -97,6 +97,17 @@ CSS = """<style>
 [data-testid="stSidebar"] h2 {color:#fff !important;}
 [data-testid="stMain"] h1, [data-testid="stMain"] h2, [data-testid="stMain"] h3, [data-testid="stMain"] p, [data-testid="stMain"] li, [data-testid="stMain"] label {color:#2e1065;}
 .kartu div, .kartu b {color:#fff !important;}
+.hasil {border-radius:20px; overflow:hidden; background:#faf5ff; border:1px solid #d8b4fe; box-shadow:0 10px 26px #6d28d933;}
+.hasil small {display:block; padding:16px 22px 0; background:linear-gradient(90deg,#6d28d9,#c026d3); color:#fff; letter-spacing:3px; font-weight:700;}
+.hasil .nama {padding:2px 22px 18px; background:linear-gradient(90deg,#6d28d9,#c026d3); color:#fff; font-size:2rem; font-weight:800;}
+.hasil .ket {padding:18px 22px; color:#2e1065; font-size:1.05rem; line-height:1.7;}
+.hasil .ragu {margin:0 22px 18px; padding:10px 14px; border-radius:12px; background:#fef3c7; color:#78350f;}
+[data-testid="stFileUploaderDropzone"] {background:#faf5ff; border:2px dashed #a855f7; color:#2e1065;}
+[data-testid="stFileUploaderDropzone"] span, [data-testid="stFileUploaderDropzone"] small, [data-testid="stFileUploaderDropzone"] div {color:#2e1065;}
+[data-testid="stFileUploaderDropzone"] [data-testid="stFileChip"] {background:#e9d5ff;}
+[data-testid="stFileUploaderDropzone"] button {background:#fff; color:#4c1d95; border:1px solid #a855f7;}
+[data-testid="stDownloadButton"] button {background:linear-gradient(90deg,#7c3aed,#d946ef); border:0; border-radius:30px;}
+[data-testid="stMain"] [data-testid="stDownloadButton"] button p {color:#fff !important; font-weight:700;}
 </style>"""
 
 
@@ -112,6 +123,14 @@ def latar_hero():
             data = base64.b64encode(foto.read_bytes()).decode()
             return f"{gelap}, url(data:image/{tipe};base64,{data})"
     return f"{gelap}, url({FOTO_WEB})"
+
+
+INFO = {
+    "Buton": "Tenun Buton umumnya dikenal dengan motif garis dan kotak-kotak. Banyak nama motif dan warnanya "
+             "terinspirasi dari alam sekitar, seperti buah dan tumbuhan.",
+    "Muna": "Tenun Muna dikenal dengan motif yang khas dan warna yang cerah. Salah satu sentra tenunnya adalah "
+            "Masalili, yang masih mempertahankan pewarna alami.",
+}
 
 
 def pindah(menu):
@@ -153,9 +172,11 @@ def halaman_klasifikasi():
         kelas, skor = prediksi(rgb)
         a, b = st.columns([1, 2])
         a.image(rgb, caption=file.name)
-        b.success(f"Prediksi: **Tenun Khas {kelas}**")
-        if abs(skor) < 0.3:
-            b.warning("Hasil kurang meyakinkan, coba foto yang lebih jelas.")
+        catatan = ('<div class="ragu">⚠️ Hasil kurang meyakinkan, coba foto yang lebih jelas.</div>'
+                   if abs(skor) < 0.3 else "")
+        b.markdown(f'<div class="hasil"><small>HASIL PREDIKSI</small><div class="nama">Tenun Khas {kelas}</div>'
+                   f'<div class="ket"><b>Tentang motif {kelas}</b><br>{INFO[kelas]}</div>{catatan}</div>',
+                   unsafe_allow_html=True)
         hasil.append({"File": file.name, "Prediksi": kelas})
     if hasil:
         st.download_button("Unduh hasil (CSV)", pd.DataFrame(hasil).to_csv(index=False), "hasil_klasifikasi.csv")
