@@ -181,20 +181,6 @@ def halaman_fitur():
     st.dataframe(pd.DataFrame(tabel, index=PROPS))
 
 
-def halaman_evaluasi():
-    st.title("Evaluasi Model")
-    st.subheader("Perbandingan Metode")
-    df = pd.read_csv(DASAR / "perbandingan_final_4_metode.csv")
-    st.dataframe(df, hide_index=True)
-    st.bar_chart(df.set_index("Fitur")["Accuracy (mean)"])
-    st.subheader("Hasil per Fold (SVM Tekstur + Warna)")
-    st.dataframe(pd.read_csv(DASAR / "evaluasi_svm_nested_per_fold.csv"), hide_index=True)
-    st.subheader("Confusion Matrix")
-    d = pd.read_csv(DASAR / "prediksi_oof_svm.csv")
-    nama = {0: "Buton", 1: "Muna"}
-    st.table(pd.crosstab(d.iloc[:, 0].map(nama).rename("Aktual"), d.iloc[:, 1].map(nama).rename("Prediksi")))
-
-
 def halaman_tentang():
     st.title("Tentang Sistem")
     st.write(f"**Judul:** {JUDUL}")
@@ -207,8 +193,7 @@ def halaman_tentang():
 
 
 MENU = {"🏠 Beranda": halaman_beranda, "🔍 Klasifikasi": halaman_klasifikasi,
-        "🧪 Visualisasi Fitur": halaman_fitur, "📊 Evaluasi Model": halaman_evaluasi,
-        "ℹ️ Tentang": halaman_tentang}
+        "🧪 Visualisasi Fitur": halaman_fitur, "ℹ️ Tentang": halaman_tentang}
 st.markdown(CSS, unsafe_allow_html=True)
 st.session_state.setdefault("menu", "🏠 Beranda")
 st.sidebar.header("🧵 Tenun Buton & Muna")
