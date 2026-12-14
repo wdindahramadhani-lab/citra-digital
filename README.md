@@ -6,6 +6,15 @@ Aplikasi web berbasis [Streamlit](https://streamlit.io/) untuk mengenali asal mo
 
 ---
 
+## 🔗 Tautan Proyek
+
+- **Aplikasi Web Live (Streamlit Cloud):** [Buka Aplikasi](https://citra-digital-klasifikasi-citra-tenun.streamlit.app/) 
+- **Notebook Eksperimen (Google Colab):** [Buka Notebook](https://colab.research.google.com/drive/10LWA5gQyKqg9ViZ5fBm7ckELOi64lEch?usp=sharing) 
+- **Sumber Dataset Asli (Google Drive):** [Folder](https://drive.google.com/drive/folders/1JhJa8TMIGu-L6hgGYJkcHLjcUvJJggjw) 
+- **Repositori GitHub:** [wdindahramadhani-lab](https://github.com/wdindahramadhani-lab/citra-digital)
+
+---
+
 ## ✨ Fitur Aplikasi
 
 | Halaman | Fungsi |
